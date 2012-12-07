@@ -202,4 +202,4 @@ module.exports = router;
 
 ### 等待操作模式
 
-通过配置 `[waits.js](https://github.com/ktmud/weixin-robot/blob/master/examples/waits.js)` ，可以生成一个等待操作指令。
+通过配置[waits.js](https://github.com/ktmud/weixin-robot/blob/master/examples/waits.js)，可以生成一系列等待操作指令。
