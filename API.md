@@ -67,11 +67,12 @@ Robot 对象负责调度 router 和 waiter，目前只有一个方法
 ## waiter
 waiter 可以等待用户的特定回复，所以需要在配置里指定期望回答，及如何处理不同的回答
 
-### waiter.reserve(name, options)
+### waiter.set(name, options)
+
+添加一条等待操作规则
 
 - **name**：给这个等待规则命名
 - **options**：可用的选项包括：
-
 ```javascript
   pattern: {String|RegExp|Function}
   tip: {String|Function}        //返回一条等待操作的提示
@@ -80,8 +81,16 @@ waiter 可以等待用户的特定回复，所以需要在配置里指定期望�
     'N': {String|Function},
     '回答内容': {String|Function} //不同回答可有不同回复
   }
-});
 ```
+
+### waiter.reserve(uid, act, info)
+
+让机器人期待用户 `uid` 会为操作 `act` 做出回答。
+如果 `set` 时指定的 `tip` 是一个 function ，则将 info 作为请求内容传入
+
+### waiter.data(uid, n, [v]) 或 waiter.data(uid, [obj])
+
+为用户 `uid` 保存一些回复时可能需要的数据，或者获取这些数据
 
 ## <span id="info">info</span>
 
