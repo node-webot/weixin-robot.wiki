@@ -44,8 +44,8 @@ Robot 对象负责调度 router 和 waiter，目前只有一个方法
 
 ### robot.reply(info, next)
 
-*info*: 使用 `bodyParser` 得到的微信消息体
-*next(err, ret)*：回调函数的参数有两个，出错信息和返回的消息内容，可以按需根据 `ret` 的内容动态更新 `info` 
+- **info**: 使用 `bodyParser` 得到的微信消息体
+- **next(err, ret)**：回调函数的参数有两个，出错信息和返回的消息内容，可以按需根据 `ret` 的内容动态更新 `info` 
 
 ## Router
 
@@ -55,8 +55,9 @@ Robot 对象负责调度 router 和 waiter，目前只有一个方法
 
 添加一条 route ，或者为特殊类型的消息指定处理方式
 
-**name**: route 的名字，暂时只是为了好看
-**options**： route 的配置
+- **name**: route 的名字，暂时只是为了好看
+- **options**： route 的配置
+
 ```javascript
 {
   pattern: {RegExp|String|Function},
