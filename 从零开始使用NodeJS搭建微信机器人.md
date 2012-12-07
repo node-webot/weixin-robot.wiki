@@ -42,6 +42,9 @@ var routes = require('./routes');
 var waits = require('./waits')
 
 var robot = webot.robot(routes, waits);
+// robot 的 router 和 waiter 可以相互调用
+// 即：
+//    robot.router === robot.waiter.router
 
 // 用 express 新建一个 Web 服务器
 var app = express();
@@ -93,17 +96,18 @@ app.post('/', checkSig, webot.bodyParser(), function(req, res, next) {
 app.listen(80);
 ```
 
-### routes.js
-```
-var weixin = require('weixin-robot');
-// 新建一个 robot
+### 指定路由规则
+
+修改 `routes.js` ：
+```javascript
+var weixin = require('../lib/weixin');
 var router = weixin.router();
 var geo2loc = weixin.geo2loc;
 
 // 扫描指定目录内的指定对话配置文件
 // 对于 js 文件，请直接返回对话 Array
 // 对于文本文件，用空行分隔多个对话回复
-// 具体写法参考 `[examples/dialogs](https://github.com/ktmud/weixin-robot/tree/master/examples/dialogs)` 目录下的 .txt 文件
+// 具体写法参考相应 `./dialogs/` 目录下的 .txt 文件
 var dialogs = weixin.dialogs({
   dir: __dirname + '/' + 'dialogs',
   files: ['basic', 'greetings.js', 'gags']
@@ -114,6 +118,7 @@ var dialogs = weixin.dialogs({
 //   ['你好', '你也好'],
 //   [/我叫(.*)/, '你好，\1']
 // ]
+
 
 router.dialog(dialogs);
 
@@ -163,6 +168,18 @@ router.set('search', {
   'handler': function(info, next) {
     // 从某个地方搜索到数据...
     do_search({ q: info.q }, next);
+
+    // handler 内部的 this 关键字即此 router
+    //
+    // 可以使用 router.waiter 获取到对应的 waiter ，
+    // 并通过 waiter.reserve 方法
+    // 实现 router 与 waiter 的联动
+    //
+    //   var tip = this.waiter.reserve(info.from, 'some-wait-action');
+    //   return next(null, tip);
+    // 
+    // 当然，如果 wait action 指定了 pattern ，
+    // 可以不用在 router 里手动 reserve
   }
 });
 
@@ -183,6 +200,6 @@ function do_search(param, next) {
 module.exports = router;
 ```
 
+### 等待操作模式
 
-### waits.js
-待续
+通过配置 `[waits.js](https://github.com/ktmud/weixin-robot/blob/master/examples/waits.js)` ，可以生成一个等待操作指令。
