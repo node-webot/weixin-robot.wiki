@@ -18,7 +18,7 @@ var webot = require('weixin-robot');
  {
    keepblank: false //是否保留文本消息头尾空格
  }
-````
+```
 
 将微信服务器转发的用户消息，生成一个 *[微信消息](#info)* 对象，附加在 req.wx_data 上
 
