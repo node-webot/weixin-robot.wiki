@@ -104,7 +104,7 @@ parse 后：
   from: d.FromUserName, // 消息来自哪位用户（一个被混淆了的uid)
   to: d.ToUserName, // 你自己的公共帐号
 }
-````
+```
 
 在 `makeMessage` 之前 info 需包括：
 ```javascript
