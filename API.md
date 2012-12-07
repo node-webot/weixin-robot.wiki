@@ -1,16 +1,12 @@
 # API for `weixin-robot`
-
 ```javascript
 var webot = require('weixin-robot');
 ```
 ## webot
-
 ### webot.checkSig()
-
 返回检查微信服务器签名的 middleware
 
 ### webot.bodyParser(opt)
-
 返回处理微信服务器请求的 middleware
 
 #### opts
@@ -23,36 +19,28 @@ var webot = require('weixin-robot');
 将微信服务器转发的用户消息，生成一个 *[微信消息](#info)* 对象，附加在 req.wx_data 上
 
 ### webot.robot()
-
 返回一个新的 Robot ，也可以通过 `new webot.robot.Robot()` 显式新建
 
 ### webot.router()
-
 返回一个新的 Router ，也可以通过 `new webot.router.Router()` 显式新建
 
 ### webot.waiter()
-
 返回一个新的 Waiter ，也可以通过 `new webot.waiter.Waiter()` 显式新建
 
 ### webot.makeMessage(info)
-
 根据带有 `rebot.reply` 回复内容的消息体，生成符合微信格式要求的 xml 文本
 
 ## Robot
-
 Robot 对象负责调度 router 和 waiter，目前只有一个方法
 
 ### robot.reply(info, next)
-
 - **info**: 使用 `bodyParser` 得到的微信消息体
 - **next(err, ret)**：回调函数的参数有两个，出错信息和返回的消息内容，可以按需根据 `ret` 的内容动态更新 `info` 
 
 ## Router
-
 用于匹配消息回复的“路由器”
 
 ### router.set(name, options)
-
 添加一条 route ，或者为特殊类型的消息指定处理方式
 
 - **name**: route 的名字，暂时只是为了好看
@@ -68,16 +56,32 @@ Robot 对象负责调度 router 和 waiter，目前只有一个方法
 凭直觉用吧，或者直接去看代码
 
 ### router.get(name)
-
 获取某条 route ，暂时没什么用
 
 ### router.proceed(info, next)
-
 尝试匹配消息，主要用在 `robot.reply` 内
 
 ### [router.waiter]
-
 将 router 和 waiter 安排给 robot 后，可以通过 router.waiter 获得和其配对的 waiter
+
+## waiter
+waiter 可以等待用户的特定回复，所以需要在配置里指定期望回答，及如何处理不同的回答
+
+### waiter.reserve(name, options)
+
+- **name**：给这个等待规则命名
+- **options**：可用的选项包括：
+
+```javascript
+  pattern: {String|RegExp|Function}
+  tip: {String|Function}        //返回一条等待操作的提示
+  replies: {                    //replies 也可以是一个单独的 function
+    'Y': {String|Function},
+    'N': {String|Function},
+    '回答内容': {String|Function} //不同回答可有不同回复
+  }
+});
+```
 
 ## <span id="info">info</span>
 
@@ -94,9 +98,11 @@ parse 后：
 ````
 
 在 `makeMessage` 之前 info 需包括：
+```javascript
 {
   ...
   reply: String, // 给用户的回复内容
   [items: Array]  // 图文消息列表，如果有 items 会优先使用 items ，reply 被忽略
   ...
 }
+```
