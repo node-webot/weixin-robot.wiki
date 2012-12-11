@@ -12,9 +12,7 @@ var webot = require('weixin-robot');
 #### 目前支持的 options：
 
 * **EMPTY_MESSAGE** {string} 回复消息（`[info](#info).reply`）和图文列表（`info.items`）均为空时，返回给用户的文字消息
-* **'article props'** {object} 图文列表与 `info.items` 对象属性的对应关系
-
-如
+* **article props** {object} 图文列表与 `info.items` 对象属性的对应关系
 ```javascript
 // 有时候你通过后台API获取到的数据，是如下格式的内容：
 var data = [{
