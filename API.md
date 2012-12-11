@@ -3,6 +3,50 @@
 var webot = require('weixin-robot');
 ```
 ## webot
+### webot(options)
+更新webot的配置选项
+
+### webot.set(option_name, option_value)
+按每个 option 来更新配置项
+
+#### 目前支持的 options：
+
+* **EMPTY_MESSAGE** {string} 回复消息（`[info](#info).reply`）和图文列表（`info.items`）均为空时，返回给用户的文字消息
+* **'article props'** {object} 图文列表与 `info.items` 对象属性的对应关系
+
+如
+```javascript
+// 有时候你通过后台API获取到的数据，是如下格式的内容：
+var data = [{
+  abstract: '这是消息摘要',
+  url: 'http://www.example.com/...',
+  wap_url: 'http://m.example.com/...',
+  image: 'http://image.example.com/...',
+}, {
+  abstract: '这是消息2的摘要',
+  url: 'http://www.example.com/...',
+  wap_url: 'http://m.example.com/...',
+  image: 'http://image.example.com/...',
+}]
+
+// 通过设置源数据与图文列表属性的对应关系，可直接将其作为图文列表传入
+webot.set('article props', {
+  title: function(item) {
+    return '[快讯]' + item.abstract.slice(0, 20)
+  },
+  url: 'wap_url',
+  desc: 'abstract',
+  pic: 'image'
+});
+
+...
+
+info.items = data;
+
+...
+
+```
+
 ### webot.checkSig()
 返回检查微信服务器签名的 middleware
 
