@@ -3,7 +3,10 @@
 并稍微熟悉一下他们的[开放信息接口](http://mp.weixin.qq.com/cgi-bin/callbackprofile?t=wxm-callbackapi&type=info&lang=zh_CN)。
 
 开始开发前，确认你已成功安装 [nodejs](http://nodejs.org/) 和 npm ，
-新建一个项目目录，使用 `npm init` 新建一个 `package.json`。
+`weixin-robot` 只是一个独立的模块，你可以通过 `npm start` 快速运行示例，
+但在生产环境时，你应该使用自己搭建的项目仓库。
+
+新建一个目录，使用 `npm init` 创建一个 `package.json`。
 
 修改 `package.json` ，添加必要的依赖：
 ```javascript
