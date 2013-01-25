@@ -1,6 +1,7 @@
 你可以把该程序运行在任何支持 NodeJS 的云平台，或者你自己的 VPS 上。
 
 首先你需要理解几个概念：
+
 1. [NodeJS](http://nodejs.org/) -使用v8引擎的服务器端 JavaScript
 2. [npm](https://npmjs.org/) - nodejs 的包管理工具
 
