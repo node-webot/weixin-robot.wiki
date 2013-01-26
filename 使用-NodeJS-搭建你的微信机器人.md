@@ -2,12 +2,18 @@
 
 首先你需要理解几个概念：
 
-1. [NodeJS](http://nodejs.org/) -使用v8引擎的服务器端 JavaScript
+1. [node.js](http://nodejs.org/) -使用v8引擎的服务器端 JavaScript
 2. [npm](https://npmjs.org/) - nodejs 的包管理工具
 
 ## 有关 npm 的要点：
 
+npm 的作用是管理模块化类库，提供集中的模块仓库，你只需通过 npm 提供的命令行工具就可以从远程仓库里面下载模块到本地。
+
+在 Node.js 中使用 npm 模块时，则通过 `require` 命令调用。参考已有代码，应该可以很容易看懂。模块调用的更多细节，可以参考 [Node.js官方文档](http://nodejs.org/api/modules.html)。
+
 1. **package.json** - 位于项目根目录对的包配置文件。
+
+## 发布到云平台
 
 下面以 AppFog 为例：
 
