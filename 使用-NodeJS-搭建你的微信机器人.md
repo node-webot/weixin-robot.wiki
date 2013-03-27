@@ -13,6 +13,20 @@ npm 的作用是管理模块化类库，提供集中的模块仓库，你只需�
 
 1. **package.json** - 位于项目根目录对的包配置文件。
 
+## 新建你的机器人项目仓库
+
+`weixin-robot` 模块只负责提供配置回复规则的底层支持，每一个利用此系统的机器人，都需要人工指定自己的规则。所以你总是应该新建一个自己的项目仓库。
+
+参考下面的代码
+
+    git init your-robot
+    cd your-robot
+    npm init
+
+在 npm 的提示下创建好 `package.json` 后，在其中加入 `weixin-robot` 的依赖。参见 [examples/package.json](https://github.com/ktmud/weixin-robot/blob/master/examples/package.json)。
+
+一般来说，你还需要用到 `express` （node 的 web 服务器框架）以及一些 debug 辅助模块。
+
 ## 发布到云平台
 
 下面以 AppFog 为例：
