@@ -23,9 +23,19 @@ npm 的作用是管理模块化类库，提供集中的模块仓库，你只需�
     cd your-robot
     npm init
 
-在 npm 的提示下创建好 `package.json` 后，在其中加入 `weixin-robot` 的依赖。参见 [examples/package.json](https://github.com/ktmud/weixin-robot/blob/master/examples/package.json)。
+在 npm 的提示下创建好 `package.json` 后，在其中加入 `weixin-robot` 的依赖。参见 [examples/package.json](https://github.com/node-webot/webot-example/blob/master/package.json)。
 
 一般来说，你还需要用到 `express` （node 的 web 服务器框架）以及一些 debug 辅助模块。
+
+## 构建你自己的回复规则
+
+参考 [webot](https://github.com/node-webot/webot) 的文档，构建一个 [rules.js](https://github.com/node-webot/webot-example/tree/master/rules)。
+
+##　启动服务
+
+新建一个应用入口文件 [app.js](https://github.com/node-webot/webot-example/blob/master/app.js) 。调用 `node app.js`
+即可启动服务。
+
 
 ## 发布到云平台
 
