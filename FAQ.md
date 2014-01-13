@@ -8,3 +8,10 @@ A: 在 [README](https://github.com/node-webot/weixin-robot#info-) 里已经有�
 
 
 Q: 我使用了info.wait('wait_someaction')这个机制，单个node实例的时候运作正常。为了效率我用pm2做了四个node的cluster，由于每次请求都是由pm2来决定分发到4个node中的一个的，所以出现一个node里面wait了，下一次请求到了另一个node，就没按wait的机制来响应。请问如何在多个node实例中共享info.wait信息。
+A：你需要配置 Express sessionStore 的持久化。示例：
+```javascript
+app.use(express.cookieParser());
+// 参考 http://expressjs.com/2x/guide.html#session-support
+app.use(express.session({ secret: 'abced111', store: new RedisStore() }));
+```
+各个 cluster 采用相同的持久化存储链接，和相同的 cookie secret
