@@ -14,4 +14,4 @@ app.use(express.cookieParser());
 // 参考 http://expressjs.com/2x/guide.html#session-support
 app.use(express.session({ secret: 'abced111', store: new RedisStore() }));
 ```
-各个 cluster 采用相同的持久化存储链接，和相同的 cookie secret
+各个 cluster 采用相同的持久化存储连接（也就是相同的数据库配置），和相同的 cookie secret
