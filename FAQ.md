@@ -16,5 +16,5 @@ app.use(express.session({ secret: 'abced111', store: new RedisStore() }));
 ```
 各个 cluster 采用相同的持久化存储连接（也就是相同的数据库配置），和相同的 cookie secret
 
-Q：我按照说明搭建了一个webot的例子，使用webot-cli测试请求，但每次都返回Request Error 400，能说明一下大概是什么问题造成的吗？
+Q：我按照说明搭建了一个webot的例子，使用webot-cli测试请求，但每次都返回Request Error 400，能说明一下大概是什么问题造成的吗？我的nodejs版本是v0.12.7
 ![](http://112.74.205.42/files/test/test1.jpg)
