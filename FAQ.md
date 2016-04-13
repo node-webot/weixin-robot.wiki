@@ -18,4 +18,5 @@ app.use(express.session({ secret: 'abced111', store: new RedisStore() }));
 
 Q：我按照说明搭建了一个webot的例子，使用webot-cli测试请求，但每次都返回Request Error 400，能说明一下大概是什么问题造成的吗？我的nodejs版本是v0.12.7
 ![](http://112.74.205.42/files/test/test1.jpg)
+
 A: 依赖模块wechat-mp中对xml解析有一个BUG，这个[PR](https://github.com/node-webot/wechat-mp/pull/13)已经fix了，但是还没有被merge。
